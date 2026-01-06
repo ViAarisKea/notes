@@ -1,0 +1,51 @@
+Pointer
+
+
+int *p;    // p is a pointer to int
+int a = 42;
+p = &a;    // p now holds the address of a
+
+
+
+Moving pointer in memory:
+int a = 42;
+a = a + 1  //43
+&a = &a + 1   //if address is 100, it becomes 1004 (adds sizeof(int) = 4)
+
+Moving pointer in memory is not safe. If there is nothing allocated, it is undefined behavior. Pointer arithmetic itself is allowed as long as you stay within the same object (array or variable). Dereferencing outside allocated memory is always undefined behavior.
+
+
+
+int A[5] = {10, 20, 30, 40, 50};
+A[3] is 40
+&A[3] is memory address of 40 (pointer)
+A + 3 is memory address of 40 (pointer)
+*(A + 3) is 40
+
+Array decays to a pointer to its first element.
+A is the same as &A[0]
+Addint 3 means: move forward 3 elements. So A + 3 points to 4th element too (adds 3 * sizeof(int) bytes: 12 bytes)
+
+if A is an array, &A is the address of the whole array. 
+It is same address as A, but the type is not int*, it is int(*)[5]
+
+
+we cannot fee memory of stack elements (local variables)
+we cannot return pointers to local variables as they will not survive after the function returns - need to use a call to malloc or calloc:
+
+int *f() {  //function returns type int*
+int* x = xmalloc(sizeof(int));  //allocate memory for 4 bytes
+*x = 1;   // dereference pointer and set value
+return x;  //return pointer
+}
+
+
+Arrays must be passed to functions as int* A:
+int sum(int* A, int n) {  //takes an array and its length
+    int res = 0;
+    for (int i = 0; i < n; i++)
+        res += A[i]; //adds the elements to the sum
+    return res;
+}
+A[i] is equivalent to *(A + i) (pointer arithmetic + dereference):
+A[2] = *(A + 2)

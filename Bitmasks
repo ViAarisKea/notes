@@ -1,0 +1,78 @@
+Bitmasks
+
+out[1] = (perms.bits & USER_READ) ? 'r' : '-';
+    out[2] = (perms.bits & USER_WRITE) ? 'w' : '-';
+    out[3] = (perms.bits & USER_EXECUTE) ? 'x' : '-';
+
+#define USER_READ 1 //decimal values
+#define USER_WRITE 2
+#define USER_EXECUTE 4  //each permission has its own bit - fx 001, 010, 100, 1000 etc
+
+#define GROUP_READ 8
+#define GROUP_WRITE 16
+#define GROUP_EXECUTE 32
+
+#define OTHERS_READ 64
+#define OTHERS_WRITE 128
+#define OTHERS_EXECUTE 256
+
+
+bits & masks (1, 2, 4 etc) check if the bit corresponding to the user right is set.
+
+bits       = 000010101
+USER_EXEC  = 000000100
+----------------------
+AND result = 000000100  → non-zero → true
+
+& operation keeps only bits which are present in both numbers (both in bits and the mask). If the bits do not contain the bit from the mask, that bit will be 0 (0&1=0).
+
+
+OR adds bits:
+
+  0b0001 1010 <- the value
+| 0b1000 0000 <- the mask with OR
+= 0b1001 1010 <- result
+
+So we kept both existing bits and added the bit from the mask.
+
+AND removes bits:
+
+  0b0001 1010 <- the value
+& 0b1111 0111 <- bitmask where all the bits are set except by the one which we dont need
+= 0b0001 0010 <- result - the bit is off
+
+
+But when we have a mask where it is not all bits set except by the not needed one, but where all nulls and only one bit set, we flip the bits:
+
+   0b0001'1010                      0b0001'1010
+& ~0b0000'1000         same as    & 0b1111'0111
+= ?                               = 0b0001'0010
+
+
+
+Ways of setting the mask:
+
+Defining a mask is just about which bit we want to affect. 1 is the bit we care about, 0 ignore the bit.
+Sixth bit:
+char sixth_bit = 32; // decimal
+char sixth_bit = 0x20; // hex
+char sixth_bit = 040; // oktal
+char sixth_bit = 0b00100000; // binær
+char sixth_bit = 1 << 5; // bit-shifting
+
+The most common way is bit shifting, as it becomes clear which bit is affected.
+Example:
+#define USER_READ      (1 << 0)  // 000000001
+#define USER_WRITE     (1 << 1)  // 000000010
+#define USER_EXECUTE   (1 << 2)  // 000000100
+#define GROUP_EXECUTE  (1 << 5)  // 001000000
+
+Masks are possible to combine with OR:
+int mask = USER_READ | USER_WRITE;
+
+
+Check if mask is applied (the bit is set):
+if (perms & GROUP_EXECUTE) {
+    printf("Group can execute\n");
+}
+

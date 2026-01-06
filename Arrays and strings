@@ -1,0 +1,50 @@
+Arrays and strings
+
+
+String literal with pointer:
+char *text = "123";  // lives in READ ONLY memory (text segment)
+text becomes a pointer to the first character
+text → '1' '2' '3' '\0'
+we cannot modify the string via s[0] = 'H', it's undefined behaviour.
+
+To make it modifiable, we must copy it into an array.
+
+
+Array initialised with literal:
+char s[] = "hello";
+This creates an actual array in the function's stack, and it is possible to modify.
+
+
+
+
+Two ways of allocating an array:
+
+- on the stack
+char arr[11];
+arr[0] = '\0';
+
+- on the heap
+char *arr = malloc(11 * sizeof(char));   //heap allocation always returns a pointer
+*arr = '\0';
+free(arr);
+arr = NULL;
+
+for the heap, it must be *arr (pointer), because we just ask for a chunk of memory. the system gives us an address.
+char *p = malloc(11);  //allocate 11 bytes on the heap
+p[0] = 'H';   			// can access like an array
+
+here manipulation of the memory works, because the pointer here is an adress in writable memory, while with char*text = "123" it was read-only memory.
+Array syntax p[i] is just syntactic sugar for *(p + i) which means move i elements forward from p.
+
+
+
+Own strlen:
+
+size_t my_strlen(const char *str) { //takes a pointer
+    const char *p = str;
+    while (*p) {   //means while dereferenced(value itself) is not 0
+        p++; going further in memory
+    }
+    return p - str; last address minus first address fives the length
+}
+

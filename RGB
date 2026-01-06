@@ -1,0 +1,24 @@
+RGB
+
+
+#FF0000
+
+3 pairs - each pair is one byte. Means each pair is 0-255 value (it is values of one byte).
+We cannot convert the whole pair at once, so we need to do it each of two digits separately, and then combine them together.
+
+Converting separately: 
+if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+
+it returns values from 0 to 15.
+
+Then we look at the bits of this number. Fx 15 - 1111. We calculate both high nibble and low nibble (first and second digit - FF)
+
+To get the result, we shift the bits of the high nibble to the left in order to gill it with 0000 for creating a byte (8 bits):
+high nibble << 4 = 11110000
+Then we through OR add bits of the low nibble: | low nibble.
+
+*result = (high_nibble << 4) | low_nibble;
+1111 0000 | 1111 = 1111 1111 = 255
+

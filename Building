@@ -1,0 +1,27 @@
+Building with CMake
+
+Make is a building instrument which executes building commands.
+CMake generates instructions for building instruments like Make.
+
+cmake_minimum_required(VERSION 3.28)
+project(hello C)
+set(CMAKE_C_STANDARD 23)
+add_executable(hello hello.c)
+
+Object file .o
+
+Includes machine code with symbolic references to the functions they call. Linker converts symbolic (names) references to numeric references (numeric adresses in the memory), so that the processor can jump directly to the right place.
+
+
+Compiling and linking:
+
+gcc -c main.c hello.c
+gcc -o hello_project main.o hello.o
+
+in one command:
+gcc -o hello_project main.c hello.c
+
+or with CMake:
+cmake .
+make
+./hello_project
